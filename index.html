@@ -9,11 +9,106 @@
 </head>
 <body>
     <main class="weather-app">
+        <aside class="sidebar">
+            <div class="sidebar__logo">
+                <h1>WeatherNow</h1>
+            </div>
 
-        <form class="search">
-            <input type="search" id="location" class="search__input" placeholder="Search location, city, postal code or place">
-            <button class="search__button" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
+            <nav class="sidebar__nav">
+                <ul class="sidebar__list">
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-table-cells-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-map"></i>
+                            <span>Maps</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Charts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-bookmark"></i>
+                            <span>Saved locations</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>Calendar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-wind"></i>
+                            <span>Air quality</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="dashboard">
+            <header class="topbar">
+                <div class="topbar__location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span class="topbar__city">New York</span>,
+                    <span class="topbar__temperature">1°</span>
+                </div>
+
+                <form class="search">
+                    <input
+                        type="search"
+                        id="location"
+                        class="search__input"
+                        placeholder="Search location, city, postal code or place"
+                    >
+                    <button class="search__button" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <nav class="topbar__period">
+                    <ul>
+                        <li><a href="#">Daily</a></li>
+                        <li><a href="#">Weekly</a></li>
+                        <li><a href="#">Monthly</a></li>
+                    </ul>
+                </nav>
+
+                <div class="topbar__actions">
+                    <button class="topbar__theme-toggle" type="button">
+                        <span>Dark</span>
+                        <span class="topbar__theme-icon">
+                            <i class="fa-regular fa-moon"></i>
+                        </span>
+                    </button>
+
+                    <button class="topbar__notification" type="button">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <button class="topbar__profile" type="button">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                </div>
+            </header>
+        </div>
+        
 
 
 
