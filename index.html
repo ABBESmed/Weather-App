@@ -107,6 +107,155 @@
                     </button>
                 </div>
             </header>
+
+            <div class="dashboard__content">
+                <section class="weather-overview">
+                    <div class="weather-overview__current">
+                        <div class="weather-overview__icon">
+                            <i class="fa-solid fa-sun weather-overview__sun"></i>
+                            <i class="fa-solid fa-cloud weather-overview__cloud-back"></i>
+                            <i class="fa-solid fa-cloud weather-overview__cloud-front"></i>
+                        </div>
+                        <h2 class="weather-overview__temperature" id="temperature">
+                            1° C
+                        </h2>
+
+                        <p class="weather-overview__location" id="current-location">
+                            New York, US
+                        </p>
+
+                        <div class="weather-overview__feels-like">
+                            <i class="fa-solid fa-wind"></i>
+                            <span>Real feel</span>
+                            <span id="feels-like">-1° C</span>
+                        </div>
+
+                        <hr class="weather-overview__divider">
+
+                        <div class="weather-overview__date">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <span id="current-date">16th January, 2023</span>
+                        </div>
+
+                        <div class="weather-overview__time">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="current-time">08:45 AM</span>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="weather-overview__details">
+
+                        <h2 class="weather-overview__title">Temperature</h2>
+
+                        <!-- Temperature chart -->
+                        <div class="weather-overview__chart">
+
+                            <svg viewBox="0 0 280 150" role="img" aria-label="Temperature throughout the day">
+                                <defs>
+                                    <linearGradient id="temperature-gradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#aaa0e8" stop-opacity="0.75"/>
+                                        <stop offset="100%" stop-color="#aaa0e8" stop-opacity="0.08"/>
+                                    </linearGradient>
+                                </defs>
+                                <g class="weather-chart__grid">
+                                    <line x1="0" y1="20" x2="280" y2="20"/>
+                                    <line x1="0" y1="55" x2="280" y2="55"/>
+                                    <line x1="0" y1="90" x2="280" y2="90"/>
+                                    <line x1="0" y1="125" x2="280" y2="125"/>
+                                </g>
+
+                                <path
+                                    d="M5 88
+                                    C20 75, 28 90, 42 75
+                                    S65 65, 78 82
+                                    S98 75, 108 25
+                                    S135 75, 160 45
+                                    S185 10, 200 40
+                                    S225 75, 240 52
+                                    S265 65, 275 45
+                                    L275 145 L5 145 Z"
+                                    fill="url(#temperature-gradient)"
+                                />
+
+                                <path
+                                    d="M5 88
+                                    C20 75, 28 90, 42 75
+                                    S65 65, 78 82
+                                    S98 75, 108 25
+                                    S135 75, 160 45
+                                    S185 10, 200 40
+                                    S225 75, 240 52
+                                    S265 65, 275 45"
+                                    fill="none"
+                                    stroke="#aaa0e8"
+                                    stroke-width="2"
+                                />
+
+                                <g fill="#c6baff" stroke="#fff" stroke-width="1">
+                                    <circle cx="42" cy="75" r="4"/>
+                                    <circle cx="108" cy="25" r="4"/>
+                                    <circle cx="160" cy="45" r="4"/>
+                                    <circle cx="200" cy="40" r="4"/>
+                                    <circle cx="240" cy="52" r="4"/>
+                                </g>
+                            </svg>
+
+                        </div>
+
+                        <!-- Forecast periods -->
+                        <div class="weather-overview__forecast">
+
+                            <div class="weather-overview__forecast-item">
+                                <span>Morning</span>
+                                <strong id="morning-temperature">1° C</strong>
+                            </div>
+
+                            <div class="weather-overview__forecast-item">
+                                <span>Afternoon</span>
+                                <strong id="afternoon-temperature">2° C</strong>
+                            </div>
+
+                            <div class="weather-overview__forecast-item">
+                                <span>Evening</span>
+                                <strong id="evening-temperature">0° C</strong>
+                            </div>
+
+                            <div class="weather-overview__forecast-item">
+                                <span>Night</span>
+                                <strong id="night-temperature">-1° C</strong>
+                            </div>
+
+                        </div>
+
+                        <hr class="weather-overview__divider">
+
+                        <!-- Weather measurements -->
+                        <div class="weather-overview__measurements">
+
+                            <div class="weather-overview__measurement">
+                                <i class="fa-solid fa-gauge"></i>
+                                <span id="pressure">720 hpa</span>
+                            </div>
+
+                            <div class="weather-overview__measurement">
+                                <i class="fa-solid fa-water"></i>
+                                <span id="humidity">54%</span>
+                            </div>
+
+                            <div class="weather-overview__measurement">
+                                <i class="fa-solid fa-wind"></i>
+                                <span id="wind-speed">60/h</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+            </div>
         </div>
         
 
