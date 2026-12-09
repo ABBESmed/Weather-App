@@ -1,3 +1,1284 @@
-body{
-    background-color: #111827;
+
+/* =========================================
+   1. COLORS
+========================================= */
+
+$background: #39365e;
+$sidebar-bg: #15122f;
+$panel-bg: #100d2b;
+$card-bg: #211e40;
+$card-bg-light: #292546;
+
+$purple: #9561ff;
+$purple-light: #ad8aff;
+$purple-glow: rgba(149, 97, 255, 0.4);
+
+$text: #f7f5ff;
+$text-muted: #a7a3c4;
+$border: rgba(255, 255, 255, 0.07);
+
+
+/* =========================================
+   2. RESET & BASE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: $text;
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(132, 91, 220, 0.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(112, 91, 190, 0.2),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #302d50 0%,
+            #403b68 50%,
+            #302d50 100%
+        );
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* =========================================
+   3. MAIN LAYOUT
+========================================= */
+
+.weather-app {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 22px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   4. SIDEBAR
+========================================= */
+
+.sidebar {
+    min-height: calc(100vh - 40px);
+    padding: 38px 22px;
+    border-radius: 18px;
+    background: $sidebar-bg;
+
+    box-shadow:
+        0 12px 35px rgba(10, 7, 30, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    &__logo {
+        margin: 0 10px 58px;
+
+        h1 {
+            color: $purple-light;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+
+        li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 16px;
+            border-radius: 12px;
+            color: $text-muted;
+            font-size: 15px;
+            transition: 0.25s ease;
+
+            i {
+                width: 20px;
+                text-align: center;
+                font-size: 18px;
+            }
+
+            &:hover {
+                color: $text;
+                background: rgba(149, 97, 255, 0.12);
+            }
+        }
+
+        li:first-child a {
+            color: white;
+            background: linear-gradient(
+                110deg,
+                #7650d9,
+                #9659f5
+            );
+
+            box-shadow:
+                0 5px 20px rgba(149, 97, 255, 0.3);
+        }
+    }
+}
+
+
+/* =========================================
+   5. TOPBAR
+========================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+    padding: 0 5px;
+
+    &__location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 18px;
+        font-weight: 700;
+
+        i {
+            color: $purple-light;
+            font-size: 21px;
+            filter: drop-shadow(0 0 7px $purple-glow);
+        }
+    }
+
+    &__period {
+        ul {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        a {
+            display: block;
+            padding: 10px 0;
+            color: $text-muted;
+            font-size: 14px;
+            transition: 0.2s ease;
+
+            &:hover {
+                color: $text;
+            }
+        }
+
+        li:nth-child(2) a {
+            color: $text;
+            border-bottom: 2px solid $purple-light;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #a06aff,
+                #7950e8
+            );
+
+            box-shadow: 0 0 18px rgba(149, 97, 255, 0.25);
+            transition: 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 24px $purple-glow;
+            }
+        }
+    }
+
+    &__theme-toggle {
+        gap: 9px;
+        padding: 12px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+
+        i {
+            font-size: 17px;
+        }
+    }
+
+    &__notification,
+    &__profile {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================
+   6. SEARCH
+========================================= */
+
+.search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 150px;
+    height: 58px;
+    padding: 5px;
+    border: 1px solid rgba(173, 138, 255, 0.8);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+
+    box-shadow:
+        0 0 12px rgba(149, 97, 255, 0.1),
+        inset 0 0 12px rgba(149, 97, 255, 0.035);
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0 16px;
+        border: none;
+        outline: none;
+        color: $text;
+        background: transparent;
+        font-size: 14px;
+
+        &::placeholder {
+            color: $text-muted;
+        }
+    }
+
+    &__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 50%;
+        color: white;
+
+        background: linear-gradient(
+            135deg,
+            #a56aff,
+            #7848e8
+        );
+
+        box-shadow: 0 0 17px rgba(149, 97, 255, 0.5);
+        font-size: 17px;
+        transition: 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 0 25px rgba(149, 97, 255, 0.7);
+            transform: scale(1.05);
+        }
+    }
+}
+
+
+/* =========================================
+   7. DASHBOARD CONTENT
+========================================= */
+
+.dashboard__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   8. SHARED PANELS
+========================================= */
+
+.weather-overview,
+.weather-card,
+.weekly-forecast {
+    border: 1px solid $border;
+    border-radius: 19px;
+    background: $panel-bg;
+
+    box-shadow:
+        0 12px 30px rgba(10, 8, 30, 0.16),
+        0 0 20px rgba(126, 87, 220, 0.035),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+
+/* =========================================
+   9. WEATHER OVERVIEW
+========================================= */
+
+.weather-overview {
+    grid-column: 1;
+    grid-row: 1;
+
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    padding: 32px;
+
+    &__current {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    &__icon {
+        position: relative;
+        width: 125px;
+        height: 135px;
+        margin: 0 0 15px 20px;
+        font-size: 65px;
+
+        i {
+            position: absolute;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
+        }
+    }
+
+    &__sun {
+        top: 0;
+        left: 20px;
+        z-index: 1;
+        color: #ffbd24;
+        filter: drop-shadow(0 0 16px rgba(255, 189, 36, 0.4));
+    }
+
+    &__cloud-back {
+        top: 37px;
+        left: 42px;
+        z-index: 2;
+        color: #aebbd0;
+    }
+
+    &__cloud-front {
+        top: 57px;
+        left: 0;
+        z-index: 3;
+        color: #f8f8ff;
+        font-size: 76px;
+    }
+
+    &__temperature {
+        margin-bottom: 12px;
+        font-size: 58px;
+        font-weight: 800;
+        letter-spacing: -2px;
+    }
+
+    &__location {
+        margin-bottom: 24px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &__feels-like,
+    &__date,
+    &__time {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: $text-muted;
+        font-size: 14px;
+
+        i {
+            color: $purple-light;
+            font-size: 17px;
+            filter: drop-shadow(0 0 6px $purple-glow);
+        }
+    }
+
+    &__feels-like {
+        margin-bottom: 25px;
+    }
+
+    &__date {
+        margin-top: 20px;
+    }
+
+    &__time {
+        margin-top: 14px;
+    }
+
+    &__details {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__title {
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 21px;
+    }
+
+    &__chart {
+        width: 100%;
+        height: 175px;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+    }
+
+    &__forecast {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid $border;
+    }
+
+    &__forecast-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        span {
+            color: $text-muted;
+            font-size: 13px;
+        }
+
+        strong {
+            font-size: 16px;
+        }
+    }
+
+    &__measurements {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 20px;
+    }
+
+    &__measurement {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $text-muted;
+        font-size: 13px;
+
+        i {
+            color: $purple-light;
+            font-size: 16px;
+        }
+    }
+
+    &__divider {
+        width: 100%;
+        border: none;
+        border-top: 1px solid $border;
+    }
+}
+
+.weather-chart__grid {
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-dasharray: 2 5;
+}
+
+
+/* =========================================
+   10. WEATHER METRIC CARDS
+========================================= */
+
+.weather-metrics {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.weather-card {
+    position: relative;
+    min-height: 210px;
+    padding: 25px;
+    overflow: hidden;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        > i {
+            color: $purple-light;
+            font-size: 21px;
+            filter: drop-shadow(0 0 8px $purple-glow);
+        }
+    }
+
+    &__title {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    &__status {
+        margin-left: auto;
+        padding: 7px 12px;
+        border-radius: 20px;
+        color: $purple-light;
+        background: rgba(149, 97, 255, 0.14);
+        box-shadow: 0 0 12px rgba(149, 97, 255, 0.08);
+        font-size: 12px;
+    }
+
+    &__chart {
+        width: 100%;
+        height: 90px;
+        margin-top: 20px;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+    }
+
+    &__grid {
+        stroke: rgba(255, 255, 255, 0.15);
+        stroke-dasharray: 2 5;
+    }
+
+    &__value {
+        margin-top: 10px;
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    &__progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 18px;
+    }
+
+    &__circle {
+        --progress: 23%;
+        --progress-color: #31b9ee;
+        --progress-glow: rgba(49, 185, 238, 0.45);
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+
+        background: conic-gradient(
+            from 0deg,
+            var(--progress-color) 0 var(--progress),
+            #282541 var(--progress) 100%
+        );
+
+        filter:
+            drop-shadow(0 0 5px var(--progress-glow))
+            drop-shadow(0 0 12px var(--progress-glow));
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            background: $panel-bg;
+        }
+
+        span {
+            position: relative;
+            z-index: 1;
+            color: $text;
+            font-size: 19px;
+            font-weight: 700;
+        }
+    }
+
+    &__circle--rain {
+        --progress: 23%;
+        --progress-color: #31b9ee;
+        --progress-glow: rgba(49, 185, 238, 0.5);
+    }
+
+    &__circle--uv {
+        --progress: 23%;
+        --progress-color: #9862ff;
+        --progress-glow: rgba(149, 97, 255, 0.65);
+    }
+
+    &__circle--cloud {
+        --progress: 88%;
+        --progress-color: #9862ff;
+        --progress-glow: rgba(149, 97, 255, 0.65);
+    }
+}
+
+
+/* =========================================
+   11. WEEKLY FORECAST
+========================================= */
+
+.weekly-forecast {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 30px;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+    }
+
+    &__title {
+        font-size: 21px;
+    }
+
+    &__arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 11px;
+        color: $text-muted;
+        background: $card-bg;
+        transition: 0.2s ease;
+
+        &:hover {
+            color: white;
+            background: $purple;
+            box-shadow: 0 0 15px $purple-glow;
+        }
+    }
+
+    &__subtitle {
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+
+    &__hours {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    &__daily {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   12. HOURLY FORECAST
+========================================= */
+
+.hour-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 17px;
+    min-height: 150px;
+    padding: 20px 10px;
+    border: 1px solid $border;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #252242,
+        #1d1a38
+    );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    &__time {
+        color: $text-muted;
+        font-size: 13px;
+    }
+
+    &__icon {
+        font-size: 32px;
+
+        &--sun {
+            color: #ffbd24;
+            filter: drop-shadow(0 0 9px rgba(255, 189, 36, 0.35));
+        }
+
+        &--partly-cloudy {
+            color: #c5d0e3;
+        }
+
+        &--cloud {
+            color: #aab9d0;
+        }
+
+        &--rain {
+            color: #24b9f1;
+            filter: drop-shadow(0 0 8px rgba(36, 185, 241, 0.3));
+        }
+    }
+
+    &__temperature {
+        font-size: 15px;
+        font-weight: 700;
+    }
+}
+
+
+/* =========================================
+   13. DAILY FORECAST
+========================================= */
+
+.day-forecast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 97px;
+    border-bottom: 1px solid $border;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    &__day {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    &__date {
+        color: $text-muted;
+        font-size: 13px;
+    }
+
+    &__temperature {
+        margin-left: auto;
+        font-size: 18px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    &__icon {
+        width: 42px;
+        text-align: center;
+        font-size: 29px;
+
+        &--partly-cloudy {
+            color: #cbd6e8;
+        }
+
+        &--cloud {
+            color: #aab9d0;
+        }
+
+        &--rain {
+            color: #28b9f2;
+            filter: drop-shadow(0 0 8px rgba(40, 185, 242, 0.3));
+        }
+
+        &--storm {
+            color: #ffbd32;
+            filter: drop-shadow(0 0 8px rgba(255, 189, 50, 0.35));
+        }
+    }
+}
+
+
+/* =========================================
+   14. TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .weather-app {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .dashboard__content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .weather-overview,
+    .weather-metrics,
+    .weekly-forecast {
+        grid-column: 1;
+    }
+
+    .weather-overview {
+        grid-row: 1;
+    }
+
+    .weather-metrics {
+        grid-row: 2;
+    }
+
+    .weekly-forecast {
+        grid-row: 3;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   15. MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .weather-app {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 18px;
+
+        &__logo {
+            margin: 0 0 16px;
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+
+        &__list {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            li a {
+                gap: 8px;
+                padding: 10px;
+                font-size: 12px;
+
+                i {
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+
+    .dashboard {
+        gap: 18px;
+    }
+
+    .topbar {
+        gap: 12px;
+        padding: 0;
+    }
+
+    .topbar__location {
+        font-size: 15px;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+        height: 50px;
+    }
+
+    .topbar__period {
+        ul {
+            gap: 12px;
+        }
+
+        a {
+            font-size: 12px;
+        }
+    }
+
+    .topbar__actions {
+        gap: 8px;
+
+        button {
+            width: 38px;
+            height: 38px;
+            font-size: 15px;
+        }
+
+        .topbar__theme-toggle {
+            width: auto;
+            padding: 9px 12px;
+        }
+    }
+
+    .dashboard__content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .weather-overview {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 22px;
+
+        &__icon {
+            margin-left: 5px;
+        }
+
+        &__temperature {
+            font-size: 48px;
+        }
+
+        &__details {
+            width: 100%;
+        }
+
+        &__chart {
+            height: 150px;
+        }
+
+        &__measurements {
+            flex-wrap: wrap;
+        }
+    }
+
+    .weather-metrics {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .weather-card {
+        min-height: 190px;
+        padding: 22px;
+    }
+
+    .weather-card__progress {
+        margin-top: 18px;
+    }
+
+    .weekly-forecast {
+        padding: 22px;
+
+        &__hours {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+    }
+
+    .hour-card {
+        min-height: 140px;
+    }
+
+    .day-forecast {
+        min-height: 85px;
+    }
+}
+
+
+/* =========================================
+   16. SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .sidebar__list {
+        li a {
+            padding: 9px;
+            font-size: 11px;
+        }
+    }
+
+    .topbar__period ul {
+        gap: 8px;
+    }
+
+    .topbar__actions {
+        gap: 6px;
+    }
+
+    .weather-overview {
+        padding: 18px;
+
+        &__forecast {
+            gap: 5px;
+        }
+
+        &__forecast-item {
+            span {
+                font-size: 11px;
+            }
+
+            strong {
+                font-size: 13px;
+            }
+        }
+    }
+
+    .weekly-forecast {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================
+   17. LIGHT THEME
+========================================= */
+
+body.light-theme {
+
+    color: #24213d;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(149, 97, 255, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(112, 91, 190, 0.10),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #eeebfa,
+            #e3def5,
+            #f2effb
+        );
+
+    .sidebar {
+        background: #ffffff;
+
+        box-shadow: 0 12px 35px rgba(50, 35, 90, 0.08);
+
+        &__list li a {
+            color: #77718f;
+
+            &:hover {
+                color: #49377d;
+                background: rgba(149, 97, 255, 0.10);
+            }
+        }
+
+        &__list li:first-child a {
+            color: white;
+        }
+    }
+
+    .weather-overview,
+    .weather-card,
+    .weekly-forecast {
+        background: #ffffff;
+        border-color: rgba(75, 55, 125, 0.09);
+
+        box-shadow: 0 12px 30px rgba(50, 35, 90, 0.07);
+    }
+
+    .weather-overview {
+
+        &__temperature,
+        &__title,
+        &__forecast-item strong {
+            color: #24213d;
+        }
+
+        &__location {
+            color: #383253;
+        }
+
+        &__feels-like,
+        &__date,
+        &__time,
+        &__measurement,
+        &__forecast-item span {
+            color: #77718f;
+        }
+
+        &__divider {
+            border-color: rgba(75, 55, 125, 0.12);
+        }
+    }
+
+    .weather-chart__grid {
+        stroke: rgba(65, 50, 110, 0.18);
+    }
+
+    .weather-card {
+
+        &__title,
+        &__value {
+            color: #24213d;
+        }
+
+        &__status {
+            background: rgba(149, 97, 255, 0.10);
+        }
+
+        &__circle {
+
+            background: conic-gradient(
+                from 0deg,
+                var(--progress-color) 0 var(--progress),
+                #e5e1f1 var(--progress) 100%
+            );
+
+            &::before {
+                background: #ffffff;
+            }
+
+            span {
+                color: #24213d;
+            }
+        }
+    }
+
+    .weekly-forecast {
+
+        &__title,
+        &__subtitle {
+            color: #24213d;
+        }
+
+        &__arrow {
+            color: #655b83;
+            background: #f0edfa;
+
+            &:hover {
+                color: white;
+                background: $purple;
+            }
+        }
+    }
+
+    .hour-card {
+        background: linear-gradient(
+            145deg,
+            #f5f2fc,
+            #ebe7f8
+        );
+
+        border-color: rgba(75, 55, 125, 0.09);
+
+        &__time {
+            color: #77718f;
+        }
+
+        &__temperature {
+            color: #24213d;
+        }
+    }
+
+    .day-forecast {
+        border-color: rgba(75, 55, 125, 0.12);
+
+        &__day,
+        &__temperature {
+            color: #24213d;
+        }
+
+        &__date {
+            color: #77718f;
+        }
+    }
+
+    .search {
+        background: rgba(255, 255, 255, 0.65);
+        border-color: rgba(149, 97, 255, 0.45);
+
+        &__input {
+            color: #24213d;
+
+            &::placeholder {
+                color: #89839f;
+            }
+        }
+    }
+
+    .topbar {
+
+        &__location {
+            color: #24213d;
+        }
+
+        &__period a {
+            color: #77718f;
+
+            &:hover {
+                color: #24213d;
+            }
+        }
+
+        &__period li:nth-child(2) a {
+            color: #24213d;
+        }
+    }
+
+    .weather-card__grid {
+        stroke: rgba(65, 50, 110, 0.15);
+    }
 }

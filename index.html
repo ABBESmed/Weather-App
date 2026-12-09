@@ -1,69 +1,98 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Weather App 🌦️</title>
+
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
 </head>
+
 <body>
+
     <main class="weather-app">
+
+        <!-- Sidebar -->
         <aside class="sidebar">
+
             <div class="sidebar__logo">
                 <h1>WeatherNow</h1>
             </div>
 
             <nav class="sidebar__nav">
                 <ul class="sidebar__list">
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-table-cells-large"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-map"></i>
                             <span>Maps</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-chart-line"></i>
                             <span>Charts</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-bookmark"></i>
                             <span>Saved locations</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-calendar"></i>
                             <span>Calendar</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-wind"></i>
                             <span>Air quality</span>
                         </a>
                     </li>
+
                     <li>
                         <a href="#">
                             <i class="fa-solid fa-cog"></i>
                             <span>Settings</span>
                         </a>
                     </li>
+
                 </ul>
             </nav>
+
         </aside>
 
+        <!-- Dashboard -->
         <div class="dashboard">
+
+            <!-- Topbar -->
             <header class="topbar">
+
                 <div class="topbar__location">
                     <i class="fa-solid fa-location-dot"></i>
                     <span class="topbar__city">New York</span>,
@@ -71,15 +100,18 @@
                 </div>
 
                 <form class="search">
+
                     <input
                         type="search"
                         id="location"
                         class="search__input"
                         placeholder="Search location, city, postal code or place"
                     >
+
                     <button class="search__button" type="submit">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
+
                 </form>
 
                 <nav class="topbar__period">
@@ -91,8 +123,10 @@
                 </nav>
 
                 <div class="topbar__actions">
+
                     <button class="topbar__theme-toggle" type="button">
                         <span>Dark</span>
+
                         <span class="topbar__theme-icon">
                             <i class="fa-regular fa-moon"></i>
                         </span>
@@ -105,17 +139,25 @@
                     <button class="topbar__profile" type="button">
                         <i class="fa-solid fa-user"></i>
                     </button>
+
                 </div>
+
             </header>
 
+            <!-- Dashboard content -->
             <div class="dashboard__content">
+
+                <!-- Weather overview -->
                 <section class="weather-overview">
+
                     <div class="weather-overview__current">
+
                         <div class="weather-overview__icon">
                             <i class="fa-solid fa-sun weather-overview__sun"></i>
                             <i class="fa-solid fa-cloud weather-overview__cloud-back"></i>
                             <i class="fa-solid fa-cloud weather-overview__cloud-front"></i>
                         </div>
+
                         <h2 class="weather-overview__temperature" id="temperature">
                             1° C
                         </h2>
@@ -141,10 +183,8 @@
                             <i class="fa-regular fa-clock"></i>
                             <span id="current-time">08:45 AM</span>
                         </div>
+
                     </div>
-
-
-
 
                     <div class="weather-overview__details">
 
@@ -153,14 +193,41 @@
                         <!-- Temperature chart -->
                         <div class="weather-overview__chart">
 
-                            <svg viewBox="0 0 280 150" role="img" aria-label="Temperature throughout the day">
+                            <svg
+                                viewBox="0 0 280 150"
+                                role="img"
+                                aria-label="Temperature throughout the day"
+                            >
+
                                 <defs>
-                                    <linearGradient id="temperature-gradient" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#aaa0e8" stop-opacity="0.75"/>
-                                        <stop offset="100%" stop-color="#aaa0e8" stop-opacity="0.08"/>
+                                    <linearGradient
+                                        id="temperature-gradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#aaa0e8"
+                                            stop-opacity="0.75"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#aaa0e8"
+                                            stop-opacity="0.08"
+                                        />
                                     </linearGradient>
                                 </defs>
-                                <g class="weather-chart__grid">
+
+                                <g
+                                    class="weather-chart__grid"
+                                    fill="none"
+                                    stroke="#ffffff"
+                                    stroke-opacity="0.18"
+                                    stroke-width="1"
+                                    stroke-dasharray="2 5"
+                                >
                                     <line x1="0" y1="20" x2="280" y2="20"/>
                                     <line x1="0" y1="55" x2="280" y2="55"/>
                                     <line x1="0" y1="90" x2="280" y2="90"/>
@@ -168,27 +235,31 @@
                                 </g>
 
                                 <path
-                                    d="M5 88
-                                    C20 75, 28 90, 42 75
-                                    S65 65, 78 82
-                                    S98 75, 108 25
-                                    S135 75, 160 45
-                                    S185 10, 200 40
-                                    S225 75, 240 52
-                                    S265 65, 275 45
-                                    L275 145 L5 145 Z"
+                                    d="
+                                        M5 88
+                                        C20 75, 28 90, 42 75
+                                        S65 65, 78 82
+                                        S98 75, 108 25
+                                        S135 75, 160 45
+                                        S185 10, 200 40
+                                        S225 75, 240 52
+                                        S265 65, 275 45
+                                        L275 145 L5 145 Z
+                                    "
                                     fill="url(#temperature-gradient)"
                                 />
 
                                 <path
-                                    d="M5 88
-                                    C20 75, 28 90, 42 75
-                                    S65 65, 78 82
-                                    S98 75, 108 25
-                                    S135 75, 160 45
-                                    S185 10, 200 40
-                                    S225 75, 240 52
-                                    S265 65, 275 45"
+                                    d="
+                                        M5 88
+                                        C20 75, 28 90, 42 75
+                                        S65 65, 78 82
+                                        S98 75, 108 25
+                                        S135 75, 160 45
+                                        S185 10, 200 40
+                                        S225 75, 240 52
+                                        S265 65, 275 45
+                                    "
                                     fill="none"
                                     stroke="#aaa0e8"
                                     stroke-width="2"
@@ -201,6 +272,7 @@
                                     <circle cx="200" cy="40" r="4"/>
                                     <circle cx="240" cy="52" r="4"/>
                                 </g>
+
                             </svg>
 
                         </div>
@@ -255,25 +327,244 @@
                     </div>
 
                 </section>
+
+                <!-- Weather metric cards -->
+                <section class="weather-metrics">
+
+                    <!-- Wind card -->
+                    <article class="weather-card weather-card--wind">
+
+                        <div class="weather-card__header">
+                            <i class="fa-solid fa-wind"></i>
+                            <h3 class="weather-card__title">Wind</h3>
+                        </div>
+
+                        <div class="weather-card__chart">
+
+                            <svg viewBox="0 0 280 80" aria-hidden="true">
+
+                                <g
+                                    class="weather-card__grid"
+                                    fill="none"
+                                    stroke="#ffffff"
+                                    stroke-opacity="0.18"
+                                    stroke-width="1"
+                                    stroke-dasharray="2 5"
+                                >
+                                    <line x1="0" y1="15" x2="280" y2="15"/>
+                                    <line x1="0" y1="40" x2="280" y2="40"/>
+                                    <line x1="0" y1="65" x2="280" y2="65"/>
+                                </g>
+
+                                <path
+                                    d="M5 55 C20 15, 45 45, 65 25 S95 45, 115 15 S155 30, 180 15 S215 35, 240 25 S265 35, 275 55"
+                                    fill="none"
+                                    stroke="#9980ff"
+                                    stroke-width="2.5"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                        <p class="weather-card__value" id="wind-speed-card">
+                            12 km/h
+                        </p>
+
+                    </article>
+
+                    <!-- Rain chance card -->
+                    <article class="weather-card weather-card--rain">
+
+                        <div class="weather-card__header">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                            <h3 class="weather-card__title">Rain chance</h3>
+                            <span class="weather-card__status" id="rain-status">Low</span>
+                        </div>
+
+                        <div class="weather-card__progress">
+                            <div class="weather-card__circle weather-card__circle--rain">
+                                <span id="rain-chance">+23%</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- UV index card -->
+                    <article class="weather-card weather-card--uv">
+
+                        <div class="weather-card__header">
+                            <i class="fa-solid fa-sun"></i>
+                            <h3 class="weather-card__title">UV index</h3>
+                            <span class="weather-card__status" id="uv-status">Low</span>
+                        </div>
+
+                        <div class="weather-card__progress">
+                            <div class="weather-card__circle weather-card__circle--uv">
+                                <span id="uv-index">+23%</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- Cloud cover card -->
+                    <article class="weather-card weather-card--cloud">
+
+                        <div class="weather-card__header">
+                            <i class="fa-solid fa-cloud"></i>
+                            <h3 class="weather-card__title">Cloud cover</h3>
+                            <span class="weather-card__status" id="cloud-status">High</span>
+                        </div>
+
+                        <div class="weather-card__progress">
+                            <div class="weather-card__circle weather-card__circle--cloud">
+                                <span id="cloud-cover">88%</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- Weekly forecast -->
+                <section class="weekly-forecast">
+
+                    <div class="weekly-forecast__header">
+
+                        <button
+                            class="weekly-forecast__arrow"
+                            type="button"
+                            aria-label="Previous week"
+                        >
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <h2 class="weekly-forecast__title">This week</h2>
+
+                        <button
+                            class="weekly-forecast__arrow"
+                            type="button"
+                            aria-label="Next week"
+                        >
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Hourly forecast -->
+                    <div class="weekly-forecast__hourly">
+
+                        <h3 class="weekly-forecast__subtitle">Today</h3>
+
+                        <div class="weekly-forecast__hours">
+
+                            <article class="hour-card">
+                                <p class="hour-card__time">Now</p>
+                                <i class="fa-solid fa-sun hour-card__icon hour-card__icon--sun"></i>
+                                <p class="hour-card__temperature">4° C</p>
+                            </article>
+
+                            <article class="hour-card">
+                                <p class="hour-card__time">12pm</p>
+                                <i class="fa-solid fa-cloud-sun hour-card__icon hour-card__icon--partly-cloudy"></i>
+                                <p class="hour-card__temperature">3° C</p>
+                            </article>
+
+                            <article class="hour-card">
+                                <p class="hour-card__time">12pm</p>
+                                <i class="fa-solid fa-cloud hour-card__icon hour-card__icon--cloud"></i>
+                                <p class="hour-card__temperature">3° C</p>
+                            </article>
+
+                            <article class="hour-card">
+                                <p class="hour-card__time">12pm</p>
+                                <i class="fa-solid fa-cloud-showers-heavy hour-card__icon hour-card__icon--rain"></i>
+                                <p class="hour-card__temperature">3° C</p>
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Daily forecast -->
+                    <div class="weekly-forecast__daily">
+
+                        <article class="day-forecast">
+
+                            <div class="day-forecast__info">
+                                <h3 class="day-forecast__day">Tomorrow</h3>
+                                <p class="day-forecast__date">17 Jan</p>
+                            </div>
+
+                            <p class="day-forecast__temperature">1° C</p>
+
+                            <i class="fa-solid fa-cloud-sun day-forecast__icon day-forecast__icon--partly-cloudy"></i>
+
+                        </article>
+
+                        <article class="day-forecast">
+
+                            <div class="day-forecast__info">
+                                <h3 class="day-forecast__day">Monday</h3>
+                                <p class="day-forecast__date">18 Jan</p>
+                            </div>
+
+                            <p class="day-forecast__temperature">-1° C</p>
+
+                            <i class="fa-solid fa-cloud day-forecast__icon day-forecast__icon--cloud"></i>
+
+                        </article>
+
+                        <article class="day-forecast">
+
+                            <div class="day-forecast__info">
+                                <h3 class="day-forecast__day">Tuesday</h3>
+                                <p class="day-forecast__date">19 Jan</p>
+                            </div>
+
+                            <p class="day-forecast__temperature">0° C</p>
+
+                            <i class="fa-solid fa-cloud-showers-heavy day-forecast__icon day-forecast__icon--rain"></i>
+
+                        </article>
+
+                        <article class="day-forecast">
+
+                            <div class="day-forecast__info">
+                                <h3 class="day-forecast__day">Wednesday</h3>
+                                <p class="day-forecast__date">20 Jan</p>
+                            </div>
+
+                            <p class="day-forecast__temperature">1° C</p>
+
+                            <i class="fa-solid fa-cloud-bolt day-forecast__icon day-forecast__icon--storm"></i>
+
+                        </article>
+
+                        <article class="day-forecast">
+
+                            <div class="day-forecast__info">
+                                <h3 class="day-forecast__day">Thursday</h3>
+                                <p class="day-forecast__date">21 Jan</p>
+                            </div>
+
+                            <p class="day-forecast__temperature">2° C</p>
+
+                            <i class="fa-solid fa-cloud-sun day-forecast__icon day-forecast__icon--partly-cloudy"></i>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
             </div>
+
         </div>
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     </main>
+
     <script src="script.js"></script>
+
 </body>
 </html>
